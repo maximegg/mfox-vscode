@@ -13,9 +13,21 @@ Support for the [mfox](https://github.com/maximegg/mfox) programming language (`
 - **The documentation**: the command *mfox: Open the documentation* runs `mfox doc`, in English or in French.
 - **Copilot knows mfox**: a summary of the language is added to Copilot Chat whenever a `.mfox` file is involved, and the complete documentation is available to it as a skill, so it does not write Python by mistake.
 
+## Install
+
+- **From VS Code**: open the Extensions view (`Ctrl+Shift+X`), search for **mfox** and install it. It is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=maximegg.mfox) and on [Open VSX](https://open-vsx.org/extension/maximegg/mfox) (VSCodium and other editors).
+- **From a `.vsix` file**: download it from the [Releases](https://github.com/maximegg/mfox-vscode/releases), then run `code --install-extension mfox-1.0.0.vsix`, or use *Install from VSIX…* in the `…` menu of the Extensions view.
+- **From the sources**: the extension has no dependency and no build step.
+  ```
+  git clone https://github.com/maximegg/mfox-vscode
+  cd mfox-vscode
+  npx @vscode/vsce package
+  code --install-extension mfox-1.0.0.vsix
+  ```
+
 ## Requirements
 
-mfox itself must be installed: see [its README](https://github.com/maximegg/mfox#install). The extension looks for `mfox` in the `PATH`; otherwise, set `mfox.compiler.path`.
+[mfox](https://github.com/maximegg/mfox) itself must be installed: see [its install instructions](https://github.com/maximegg/mfox#install). The extension looks for `mfox` in the `PATH`; otherwise, set `mfox.compiler.path`.
 
 ## Settings
 
