@@ -1,0 +1,72 @@
+// mfox: demo file of the VS Code extension (hover over the names, open the Outline view)
+import io;
+
+static games_played: int = 0;            // static: private to this file
+const MAX_HEALTH: int = 100;
+
+enum TokenKind {
+    Ident,
+    Integer,
+    Plus,
+}
+
+class SaveError(Error) {
+    line: int;
+
+    def __init__(self, message: str, line: int) {
+        super.__init__(message);
+        self.line = line;
+    }
+}
+
+class Player {
+    name: str;                           // public
+    _health: int = MAX_HEALTH;           // protected
+    __id: int = 0;                       // private
+
+    def __init__(self, name: str) {
+        self.name = name;
+    }
+
+    // Takes damage; returns whether the player is still alive.
+    def take_hit(self, damage: int) -> bool {
+        self._health -= damage;
+        return self._health > 0;
+    }
+
+    def is_alive(readonly self) -> bool {
+        return self._health > 0;
+    }
+
+    def default() -> Player {            // static method (no self)
+        return Player("Anonymous");
+    }
+}
+
+type Transform = (int) -> int;
+
+def load(path: str) -> Player?! {
+    text := try io.read_file(path);
+    if (text == "") return null;
+    return Player(text);
+}
+
+def main() -> int {
+    r := load("game.sav");
+    if (r is Error) {
+        io.eprint("Error: " + r.message);
+        return 1;
+    } else if (r == null) {
+        io.print("No saved game");
+        return 0;
+    }
+    scores := {"Ayla": 85, "Bran": 40};
+    board: Player?[] = [null] * 64;
+    bits := (0xFF >> 2) << 1;
+    c: char = '\n';
+    kind := TokenKind.Plus;
+    double: Transform = def(x: int) => x * 2;
+    for (ch in "héllo".chars()) io.print(ch);
+    io.print(f"max health {MAX_HEALTH}, {kind}, {double(21)}");
+    return 0;
+}

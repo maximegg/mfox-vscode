@@ -1,0 +1,29 @@
+// This file holds mistakes on purpose, to see the checks of the extension and of the compiler.
+import io;
+
+def _helper() { }                        // _ outside a class
+
+class Player {
+    static def create() -> Player { return Player(); }   // static inside a class
+    def __thing__(self) { }              // invented special method
+}
+
+def find() -> Player!? { return Player(); }            // wrong order of the suffixes
+
+def main() -> int {
+    i := 0;
+    i++;                                 // ++ does not exist
+    p := new Player();                   // no new
+
+    if (i > 0)
+        io.print("positive");
+        io.print("always printed!");     // misleading indentation
+
+    while (i < 10) i += 1;
+        io.print("not in the loop");     // misleading indentation too
+
+    if (i > 0)
+        io.print("ok");
+    io.print("this is correct");         // no warning
+    return 0;
+}

@@ -1,0 +1,785 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "mfox",
+  "scopeName": "source.mfox",
+  "fileTypes": [
+    "mfox"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#imports"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#chars"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#names"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.mfox",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.mfox",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.mfox"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.mfox"
+            }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.interpolated.multiline.mfox",
+          "begin": "\\b(f)(\"\"\")",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.mfox"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.mfox"
+            }
+          },
+          "end": "^\\s*(\"\"\")",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.mfox"
+            }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.line-join.mfox",
+              "match": "\\\\$"
+            },
+            {
+              "name": "constant.character.escape.mfox",
+              "match": "\\\\(?:[ntr0\\\\\"']|u\\{[0-9a-fA-F]{1,6}\\})|\\{\\{|\\}\\}"
+            },
+            {
+              "name": "invalid.illegal.unknown-escape.mfox",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.interpolation.mfox",
+              "begin": "\\{",
+              "end": "\\}|$",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.begin.mfox"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.end.mfox"
+                }
+              },
+              "contentName": "source.mfox",
+              "patterns": [
+                {
+                  "match": "(:)([<>^]?\\+?0?\\d*(?:\\.\\d+)?[xXbe]?)(?=\\})",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.separator.format.mfox"
+                    },
+                    "2": {
+                      "name": "constant.other.format-spec.mfox"
+                    }
+                  }
+                },
+                {
+                  "include": "#fgroupes"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "name": "invalid.illegal.lone-brace.mfox",
+              "match": "\\}"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.mfox",
+          "begin": "\"\"\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.mfox"
+            }
+          },
+          "end": "^\\s*(\"\"\")",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.mfox"
+            }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.line-join.mfox",
+              "match": "\\\\$"
+            },
+            {
+              "name": "constant.character.escape.mfox",
+              "match": "\\\\(?:[ntr0\\\\\\\"']|u\\{[0-9a-fA-F]{1,6}\\})"
+            },
+            {
+              "name": "invalid.illegal.unknown-escape.mfox",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.mfox",
+          "begin": "\\b(f)(\")",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.mfox"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.mfox"
+            }
+          },
+          "end": "\"|$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.mfox"
+            }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.mfox",
+              "match": "\\\\(?:[ntr0\\\\\"']|u\\{[0-9a-fA-F]{1,6}\\})|\\{\\{|\\}\\}"
+            },
+            {
+              "name": "invalid.illegal.unknown-escape.mfox",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.interpolation.mfox",
+              "begin": "\\{",
+              "end": "\\}|(?=\"\\s*$)|$",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.begin.mfox"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.end.mfox"
+                }
+              },
+              "contentName": "source.mfox",
+              "patterns": [
+                {
+                  "match": "(:)([<>^]?\\+?0?\\d*(?:\\.\\d+)?[xXbe]?)(?=\\})",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.separator.format.mfox"
+                    },
+                    "2": {
+                      "name": "constant.other.format-spec.mfox"
+                    }
+                  }
+                },
+                {
+                  "include": "#fgroupes"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "name": "invalid.illegal.lone-brace.mfox",
+              "match": "\\}"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.mfox",
+          "begin": "\"",
+          "end": "\"|$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.mfox"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.mfox"
+            }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.mfox",
+              "match": "\\\\(?:[ntr0\\\\\\\"']|u\\{[0-9a-fA-F]{1,6}\\})"
+            },
+            {
+              "name": "invalid.illegal.unknown-escape.mfox",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "chars": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.mfox",
+          "match": "(')(\\\\(?:[ntr0\\\\\\\"']|u\\{[0-9a-fA-F]{1,6}\\})|[^\\\\'])(')",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.mfox"
+            },
+            "2": {
+              "name": "constant.character.mfox"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.mfox"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.mfox",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.mfox",
+          "match": "\\b\\d[\\d_]*\\.\\d[\\d_]*(?:[eE][+-]?\\d+)?\\b|\\b\\d[\\d_]*[eE][+-]?\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.mfox",
+          "match": "\\b\\d[\\d_]*\\b"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "comment": "interface: a contextual keyword at the start of a declaration",
+          "match": "^\\s*(?:(static)\\s+)?(interface)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s*(\\()([^)]*)(\\)))?",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.mfox"
+            },
+            "2": {
+              "name": "storage.type.interface.mfox"
+            },
+            "3": {
+              "name": "entity.name.type.interface.mfox"
+            },
+            "4": {
+              "name": "punctuation.section.parens.mfox"
+            },
+            "5": {
+              "name": "entity.other.inherited-class.mfox"
+            },
+            "6": {
+              "name": "punctuation.section.parens.mfox"
+            }
+          }
+        },
+        {
+          "comment": "sealed: a contextual keyword, only just before class",
+          "match": "\\b(sealed)(?=\\s+class\\b)",
+          "name": "storage.modifier.mfox"
+        },
+        {
+          "match": "\\b(class)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s*(\\[)([^\\]]*)(\\]))?(?:\\s*(\\()([^)]*)(\\)))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.mfox"
+            },
+            "2": {
+              "name": "entity.name.type.class.mfox"
+            },
+            "3": {
+              "name": "punctuation.section.brackets.mfox"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#names"
+                },
+                {
+                  "include": "#keywords"
+                },
+                {
+                  "include": "#operators"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            },
+            "5": {
+              "name": "punctuation.section.brackets.mfox"
+            },
+            "6": {
+              "name": "punctuation.section.parens.mfox"
+            },
+            "7": {
+              "name": "entity.other.inherited-class.mfox"
+            },
+            "8": {
+              "name": "punctuation.section.parens.mfox"
+            }
+          }
+        },
+        {
+          "match": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.enum.mfox"
+            },
+            "2": {
+              "name": "entity.name.type.enum.mfox"
+            }
+          }
+        },
+        {
+          "match": "\\b(type)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=)",
+          "captures": {
+            "1": {
+              "name": "storage.type.alias.mfox"
+            },
+            "2": {
+              "name": "entity.name.type.alias.mfox"
+            }
+          }
+        },
+        {
+          "match": "\\b(def)\\s+(__[A-Za-z0-9_]+__)\\b",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.mfox"
+            },
+            "2": {
+              "name": "entity.name.function.magic.mfox support.function.magic.mfox"
+            }
+          }
+        },
+        {
+          "match": "\\b(extern)\\s+(def)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.mfox"
+            },
+            "2": {
+              "name": "storage.type.function.mfox"
+            },
+            "3": {
+              "name": "entity.name.function.mfox"
+            },
+            "4": {
+              "name": "keyword.control.import.mfox"
+            },
+            "5": {
+              "name": "entity.name.function.mfox"
+            }
+          }
+        },
+        {
+          "match": "\\b(def)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.mfox"
+            },
+            "2": {
+              "name": "entity.name.function.mfox"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "comment": "Iteration loop: in is a contextual keyword",
+          "match": "\\b(for)\\s*(\\()\\s*([A-Za-z_][A-Za-z0-9_]*)(?:\\s*(,)\\s*([A-Za-z_][A-Za-z0-9_]*))?\\s+(in)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mfox"
+            },
+            "2": {
+              "name": "punctuation.section.parens.mfox"
+            },
+            "3": {
+              "name": "variable.other.mfox"
+            },
+            "4": {
+              "name": "punctuation.separator.mfox"
+            },
+            "5": {
+              "name": "variable.other.mfox"
+            },
+            "6": {
+              "name": "keyword.control.mfox"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.mfox",
+          "match": "\\b(if|else|while|for|return|break|continue|match|yield)\\b"
+        },
+        {
+          "comment": "catch panic: panic is part of the form, not a call",
+          "match": "\\b(catch)\\s+(panic)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.exception.mfox"
+            },
+            "2": {
+              "name": "keyword.control.exception.mfox"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.exception.mfox",
+          "match": "\\b(try|catch)\\b"
+        },
+        {
+          "name": "keyword.operator.type.mfox",
+          "match": "\\bis\\b"
+        },
+        {
+          "name": "storage.type.mfox",
+          "match": "\\b(def|class|enum)\\b"
+        },
+        {
+          "name": "storage.modifier.mfox",
+          "match": "\\b(const|static|extern|readonly)\\b|\\b(open)(?=\\s+enum\\b)"
+        },
+        {
+          "name": "variable.language.mfox",
+          "match": "\\b(self|super)\\b"
+        },
+        {
+          "name": "constant.language.mfox",
+          "match": "\\b(true|false|null)\\b"
+        },
+        {
+          "name": "storage.type.primitive.mfox",
+          "match": "\\b(int|float|bool|char|byte|str|Null)\\b"
+        },
+        {
+          "name": "storage.type.primitive.raw.mfox",
+          "match": "\\b(ptr|cstr|i8|i16|i32|i64|u8|u16|u32|u64|usize|f32|f64)\\b"
+        },
+        {
+          "name": "support.class.builtin.mfox",
+          "match": "\\b(Error|Equatable|Hashable|Printable|Comparable|Iterable|Iterator|Sendable|Self|StrBuilder)\\b"
+        },
+        {
+          "name": "support.function.builtin.mfox",
+          "match": "\\bpanic\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "name": "support.function.magic.mfox",
+          "match": "\\b__[A-Za-z0-9_]+__\\b"
+        },
+        {
+          "name": "variable.other.private.mfox",
+          "match": "\\b__(?![A-Za-z0-9_]*__\\b)[A-Za-z0-9_]+\\b"
+        },
+        {
+          "name": "variable.other.protected.mfox",
+          "match": "\\b_(?!_)[A-Za-z0-9_]+\\b"
+        },
+        {
+          "name": "variable.other.constant.mfox",
+          "match": "\\b[A-Z][A-Z0-9_]+\\b(?![a-z])"
+        },
+        {
+          "name": "entity.name.type.mfox",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        },
+        {
+          "comment": "Generic call with type arguments: largest[int](…)",
+          "name": "entity.name.function.call.mfox",
+          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\[(?:int|float|str|bool|char|byte|[A-Z])[^\\]]*\\]\\s*\\()"
+        },
+        {
+          "name": "entity.name.function.call.mfox",
+          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        },
+        {
+          "name": "variable.other.mfox",
+          "match": "\\b[a-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "comment": "...: variable number of arguments of an extern",
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.variadic.mfox"
+        },
+        {
+          "comment": "Ranges and slices: 0..n, 1..=10, t[a..b]",
+          "match": "\\.\\.=|\\.\\.(?!\\.)",
+          "name": "keyword.operator.range.mfox"
+        },
+        {
+          "comment": "Default value of a T?: x ?? d",
+          "match": "\\?\\?",
+          "name": "keyword.operator.null-coalescing.mfox"
+        },
+        {
+          "comment": "Safe navigation x?.f",
+          "match": "\\?\\.",
+          "name": "keyword.operator.optional-chain.mfox"
+        },
+        {
+          "comment": "=>: a branch of match, or the expression body of a lambda",
+          "match": "=>",
+          "name": "keyword.operator.arrow.fat.mfox"
+        },
+        {
+          "name": "invalid.illegal.operator.mfox",
+          "match": "\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.reserved.mfox",
+          "match": "::"
+        },
+        {
+          "name": "keyword.operator.assignment.declaration.mfox",
+          "match": ":="
+        },
+        {
+          "name": "keyword.operator.arrow.mfox",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.bitwise.shift.mfox",
+          "match": "<<|>>"
+        },
+        {
+          "name": "keyword.operator.comparison.mfox",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.logical.mfox",
+          "match": "&&|\\|\\|"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.mfox",
+          "match": "\\+=|-=|\\*=|/=|%="
+        },
+        {
+          "name": "keyword.operator.comparison.mfox",
+          "match": "<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.mfox",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.type.suffix.mfox",
+          "match": "(?<=[A-Za-z0-9_\\]?)])[?!](?!=)(?=\\s*[\\[{;,)=!?]|\\s*$)"
+        },
+        {
+          "name": "keyword.operator.logical.mfox",
+          "match": "!"
+        },
+        {
+          "name": "keyword.operator.bitwise.mfox",
+          "match": "&|\\||\\^|~"
+        },
+        {
+          "name": "keyword.operator.arithmetic.mfox",
+          "match": "\\+|-|\\*|/|%"
+        },
+        {
+          "name": "keyword.operator.optional.mfox",
+          "match": "\\?"
+        },
+        {
+          "name": "punctuation.separator.annotation.mfox",
+          "match": ":"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.mfox",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.mfox",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.mfox",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.section.braces.mfox",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.brackets.mfox",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.section.parens.mfox",
+          "match": "[()]"
+        }
+      ]
+    },
+    "imports": {
+      "patterns": [
+        {
+          "name": "meta.import.mfox",
+          "begin": "^\\s*(?:(static)\\s+)?(import\\b|from\\b(?=\\s+[A-Za-z_][\\w.]*\\s+import\\b))",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.modifier.mfox"
+            },
+            "2": {
+              "name": "keyword.control.import.mfox"
+            }
+          },
+          "end": ";|$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.terminator.statement.mfox"
+            }
+          },
+          "patterns": [
+            {
+              "name": "keyword.control.import.mfox",
+              "match": "\\b(import|as)\\b"
+            },
+            {
+              "include": "#comments"
+            },
+            {
+              "name": "entity.name.namespace.mfox",
+              "match": "[A-Za-z_][A-Za-z0-9_]*"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        }
+      ]
+    },
+    "fgroupes": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#fgroupes"
+            },
+            {
+              "include": "$self"
+            }
+          ],
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.mfox"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.mfox"
+            }
+          }
+        },
+        {
+          "begin": "\\[",
+          "end": "\\]",
+          "patterns": [
+            {
+              "include": "#fgroupes"
+            },
+            {
+              "include": "$self"
+            }
+          ],
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.brackets.mfox"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.brackets.mfox"
+            }
+          }
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#fgroupes"
+            },
+            {
+              "include": "$self"
+            }
+          ],
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.braces.mfox"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.braces.mfox"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

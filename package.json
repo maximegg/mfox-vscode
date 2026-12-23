@@ -1,0 +1,146 @@
+{
+  "name": "mfox",
+  "displayName": "mfox",
+  "description": "Support for the mfox language: syntax highlighting, errors of the real compiler as you type, hovers with the possible errors of each function, outline, snippets, and the mfox documentation for Copilot.",
+  "version": "1.0.0",
+  "publisher": "maximegg",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "mfox",
+        "aliases": [
+          "mfox"
+        ],
+        "extensions": [
+          ".mfox"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/mfox.svg",
+          "dark": "./icons/mfox.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mfox",
+        "scopeName": "source.mfox",
+        "path": "./syntaxes/mfox.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "mfox",
+        "path": "./snippets/mfox.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[mfox]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+      }
+    },
+    "configuration": {
+      "title": "mfox",
+      "properties": {
+        "mfox.compiler.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path of the mfox executable. Empty: \"mfox\" from the PATH."
+        },
+        "mfox.compiler.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run \"mfox check\" to show the errors of the real compiler as you type."
+        },
+        "mfox.compiler.strict": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass --strict to the compiler (warnings become errors)."
+        },
+        "mfox.compiler.delay": {
+          "type": "number",
+          "default": 400,
+          "minimum": 100,
+          "description": "Delay (ms) after the last keystroke before running the compiler again."
+        },
+        "mfox.checks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the light checks of the extension (\"_\" outside a class, invented __x__ methods), in addition to the compiler's errors."
+        },
+        "mfox.hovers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the hovers of the extension (keywords, types, operators, declarations of the file, possible errors of a function)."
+        },
+        "mfox.doc.language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "fr"
+          ],
+          "enumDescriptions": [
+            "English",
+            "French"
+          ],
+          "default": "en",
+          "description": "Language of the documentation opened by the \"mfox doc\" links and command."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "mfox.check",
+        "title": "Check the file with the compiler",
+        "category": "mfox"
+      },
+      {
+        "command": "mfox.openDoc",
+        "title": "Open the documentation (mfox doc)",
+        "category": "mfox"
+      },
+      {
+        "command": "mfox.showLog",
+        "title": "Show the log of the extension",
+        "category": "mfox"
+      }
+    ],
+    "chatInstructions": [
+      {
+        "path": "./copilot/mfox.instructions.md"
+      }
+    ],
+    "chatSkills": [
+      {
+        "path": "./copilot/mfox-language/SKILL.md"
+      }
+    ]
+  },
+  "activationEvents": [
+    "onLanguage:mfox"
+  ],
+  "icon": "icons/mfox.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maximegg/mfox-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/maximegg/mfox-vscode/issues"
+  },
+  "keywords": [
+    "mfox",
+    "language",
+    "compiler",
+    "llvm"
+  ]
+}
