@@ -41,6 +41,6 @@ Support for the [mfox](https://github.com/maximegg/mfox) programming language (`
 | `mfox.hovers` | `true` | the extension's hovers |
 | `mfox.doc.language` | `"en"` | language of the documentation: `en` or `fr` |
 
-## Licence
+## License
 
-[Apache License 2.0](LICENSE)
+Copyright 2026 maximegg. Licensed under the [Apache License 2.0](LICENSE).

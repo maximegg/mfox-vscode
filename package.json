@@ -2,7 +2,7 @@
   "name": "mfox",
   "displayName": "mfox",
   "description": "Support for the mfox language: syntax highlighting, errors of the real compiler as you type, hovers with the possible errors of each function, outline, snippets, and the mfox documentation for Copilot.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "maximegg",
   "license": "Apache-2.0",
   "engines": {

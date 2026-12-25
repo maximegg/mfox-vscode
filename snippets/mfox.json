@@ -1,97 +1,209 @@
 {
   "Function": {
     "prefix": "def",
-    "body": ["def ${1:name}(${2}) {", "\t$0", "}"],
+    "body": [
+      "def ${1:name}(${2}) {",
+      "\t$0",
+      "}"
+    ],
     "description": "Function that returns Null"
   },
   "Function with a return value": {
     "prefix": "defr",
-    "body": ["def ${1:name}(${2}) -> ${3:int} {", "\t$0", "\treturn ${4:0};", "}"],
+    "body": [
+      "def ${1:name}(${2}) -> ${3:int} {",
+      "\t$0",
+      "\treturn ${4:0};",
+      "}"
+    ],
     "description": "Function with a return type"
   },
   "Function that can fail": {
     "prefix": "defe",
-    "body": ["def ${1:name}(${2}) -> ${3:int}! {", "\t$0", "}"],
+    "body": [
+      "def ${1:name}(${2}) -> ${3:int}! {",
+      "\t$0",
+      "}"
+    ],
     "description": "Function that returns T! (a value or an Error)"
   },
   "Method": {
     "prefix": "meth",
-    "body": ["def ${1:name}(self${2}) {", "\t$0", "}"],
+    "body": [
+      "def ${1:name}(self${2}) {",
+      "\t$0",
+      "}"
+    ],
     "description": "Instance method (with self)"
   },
   "Class": {
     "prefix": "class",
-    "body": ["class ${1:Name} {", "\t${2:field}: ${3:int};", "", "\tdef __init__(self, ${2}: ${3}) {", "\t\tself.${2} = ${2};", "\t}", "\t$0", "}"],
+    "body": [
+      "class ${1:Name} {",
+      "\t${2:field}: ${3:int};",
+      "",
+      "\tdef __init__(self, ${2}: ${3}) {",
+      "\t\tself.${2} = ${2};",
+      "\t}",
+      "\t$0",
+      "}"
+    ],
     "description": "Class with __init__"
   },
   "Subclass": {
     "prefix": "classh",
-    "body": ["class ${1:Name}(${2:Parent}) {", "\tdef __init__(self${3}) {", "\t\tsuper.__init__(${4});", "\t}", "\t$0", "}"],
+    "body": [
+      "class ${1:Name}(${2:Parent}) {",
+      "\tdef __init__(self${3}) {",
+      "\t\tsuper.__init__(${4});",
+      "\t}",
+      "\t$0",
+      "}"
+    ],
     "description": "Class that inherits from another"
   },
   "Error class": {
     "prefix": "error",
-    "body": ["class ${1:MyError}(Error) {", "\tdef __init__(self, message: str) {", "\t\tsuper.__init__(message);", "\t}", "}"],
+    "body": [
+      "class ${1:MyError}(Error) {",
+      "\tdef __init__(self, message: str) {",
+      "\t\tsuper.__init__(message);",
+      "\t}",
+      "}"
+    ],
     "description": "Error class (inherits from Error)"
   },
   "Enumeration": {
     "prefix": "enum",
-    "body": ["enum ${1:Name} {", "\t${2:First},", "\t${3:Second},", "}"],
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:First},",
+      "\t${3:Second},",
+      "}"
+    ],
     "description": "Enumeration"
   },
   "if": {
     "prefix": "if",
-    "body": ["if (${1:condition}) {", "\t$0", "}"]
+    "body": [
+      "if (${1:condition}) {",
+      "\t$0",
+      "}"
+    ]
   },
   "if / else": {
     "prefix": "ife",
-    "body": ["if (${1:condition}) {", "\t$2", "} else {", "\t$0", "}"]
+    "body": [
+      "if (${1:condition}) {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ]
   },
   "Check for null": {
     "prefix": "ifn",
-    "body": ["if (${1:x} != null) {", "\t$0", "}"],
+    "body": [
+      "if (${1:x} != null) {",
+      "\t$0",
+      "}"
+    ],
     "description": "Check that a T? is not null (smart cast)"
   },
   "Check for an error": {
     "prefix": "ife!",
-    "body": ["${1:r} := ${2:call()};", "if (${1} is Error) {", "\t${3:io.eprint(${1}.message);}", "} else {", "\t$0", "}"],
+    "body": [
+      "${1:r} := ${2:call()};",
+      "if (${1} is Error) {",
+      "\t${3:io.eprint(${1}.message);}",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
     "description": "Handle a T! with is Error"
   },
   "while": {
     "prefix": "while",
-    "body": ["while (${1:condition}) {", "\t$0", "}"]
+    "body": [
+      "while (${1:condition}) {",
+      "\t$0",
+      "}"
+    ]
   },
   "for": {
     "prefix": "for",
-    "body": ["for (${1:i} := 0; ${1} < ${2:n}; ${1} += 1) {", "\t$0", "}"]
+    "body": [
+      "for (${1:i} := 0; ${1} < ${2:n}; ${1} += 1) {",
+      "\t$0",
+      "}"
+    ]
   },
   "for in": {
     "prefix": "forin",
-    "body": ["for (${1:x} in ${2:t}) {", "\t$0", "}"],
+    "body": [
+      "for (${1:x} in ${2:t}) {",
+      "\t$0",
+      "}"
+    ],
     "description": "Iteration loop"
   },
   "main": {
     "prefix": "main",
-    "body": ["import io;", "", "def main() {", "\t$0", "}"],
+    "body": [
+      "import io;",
+      "",
+      "def main() {",
+      "\t$0",
+      "}"
+    ],
     "description": "Entry point of the program"
   },
   "extern": {
     "prefix": "extern",
-    "body": ["extern def ${1:name}(${2:x}: ${3:i32}) -> ${4:i32};"],
+    "body": [
+      "extern def ${1:name}(${2:x}: ${3:i32}) -> ${4:i32};"
+    ],
     "description": "Declare a C function"
   },
   "Type alias": {
     "prefix": "type",
-    "body": ["type ${1:Name} = (${2:int}) -> ${3:int};"]
+    "body": [
+      "type ${1:Name} = (${2:int}) -> ${3:int};"
+    ]
   },
   "match": {
     "prefix": "match",
-    "body": ["match (${1:x}) {", "\t${2:is ${3:Class}} => ${4:{ \\}}", "\telse => ${0:{ \\}}", "}"],
+    "body": [
+      "match (${1:x}) {",
+      "\t${2:is ${3:Class}} => ${4:{ \\}}",
+      "\telse => ${0:{ \\}}",
+      "}"
+    ],
     "description": "match: one branch per pattern, never falls through"
   },
   "lambda": {
     "prefix": "lambda",
-    "body": ["def(${1:x: int}) => ${0:x}"],
+    "body": [
+      "def(${1:x: int}) => ${0:x}"
+    ],
     "description": "Lambda with an expression body"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": [
+      "def test_${1:name}() -> Null! {",
+      "\ttry testing.equal(${2:got}, ${3:expected});$0",
+      "}"
+    ],
+    "description": "Test function for mfox test (in a file *_test.mfox, with import testing;)"
+  },
+  "Serializable class": {
+    "prefix": "classjson",
+    "body": [
+      "class ${1:Name}(json.Serializable) {",
+      "\t${2:field}: ${3:int} = ${4:0};$0",
+      "}"
+    ],
+    "description": "Class converted with json.encode(value) and json.decode[T](value)"
   }
 }
