@@ -130,6 +130,7 @@
     "onLanguage:mfox"
   ],
   "icon": "icons/mfox.png",
+  "homepage": "https://maximegg.github.io/mfox/",
   "repository": {
     "type": "git",
     "url": "https://github.com/maximegg/mfox-vscode"

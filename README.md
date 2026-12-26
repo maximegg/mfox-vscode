@@ -2,6 +2,8 @@
 
 Support for the [mfox](https://github.com/maximegg/mfox) programming language (`.mfox` files).
 
+Documentation of the language, in English and in French: https://maximegg.github.io/mfox/
+
 ## Features
 
 - **Errors of the real compiler as you type.** The extension runs `mfox check` and underlines its errors and warnings, with their notes. The status bar shows the result; click it to open the log.
@@ -16,7 +18,7 @@ Support for the [mfox](https://github.com/maximegg/mfox) programming language (`
 ## Install
 
 - **From VS Code**: open the Extensions view (`Ctrl+Shift+X`), search for **mfox** and install it. It is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=maximegg.mfox) and on [Open VSX](https://open-vsx.org/extension/maximegg/mfox) (VSCodium and other editors).
-- **From a `.vsix` file**: download it from the [Releases](https://github.com/maximegg/mfox-vscode/releases), then run `code --install-extension mfox-1.0.0.vsix`, or use *Install from VSIX…* in the `…` menu of the Extensions view.
+- **From a `.vsix` file**: download it from the [Releases](https://github.com/maximegg/mfox-vscode/releases), then run `code --install-extension mfox-<version>.vsix`, or use *Install from VSIX…* in the `…` menu of the Extensions view.
 - **From the sources**: the extension has no dependency and no build step.
   ```
   git clone https://github.com/maximegg/mfox-vscode
