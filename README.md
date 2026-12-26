@@ -24,7 +24,7 @@ Documentation of the language, in English and in French: https://maximegg.github
   git clone https://github.com/maximegg/mfox-vscode
   cd mfox-vscode
   npx @vscode/vsce package
-  code --install-extension mfox-1.0.0.vsix
+  code --install-extension mfox-*.vsix
   ```
 
 ## Requirements
