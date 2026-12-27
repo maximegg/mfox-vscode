@@ -499,11 +499,11 @@
         },
         {
           "name": "storage.type.primitive.mfox",
-          "match": "\\b(int|float|bool|char|byte|str|Null)\\b"
+          "match": "\\b(int|float|bool|char|byte|i32|u32|f32|str|Null)\\b"
         },
         {
           "name": "storage.type.primitive.raw.mfox",
-          "match": "\\b(ptr|cstr|i8|i16|i32|i64|u8|u16|u32|u64|usize|f32|f64)\\b"
+          "match": "\\b(ptr|cstr|i8|i16|i64|u8|u16|u64|usize|f64)\\b"
         },
         {
           "name": "support.class.builtin.mfox",
@@ -540,7 +540,7 @@
         {
           "comment": "Generic call with type arguments: largest[int](…)",
           "name": "entity.name.function.call.mfox",
-          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\[(?:int|float|str|bool|char|byte|[A-Z])[^\\]]*\\]\\s*\\()"
+          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\[(?:int|float|str|bool|char|byte|i32|u32|f32|[A-Z])[^\\]]*\\]\\s*\\()"
         },
         {
           "name": "entity.name.function.call.mfox",

@@ -62,6 +62,9 @@ const WORDS = {
   bool: ['type', 'Boolean: `true` or `false`.', 'basics'],
   char: ['type', 'Unicode character.', 'basics'],
   byte: ['type', 'Unsigned byte (0 to 255).', 'basics'],
+  i32: ['type', 'Signed 32-bit integer (-2147483648 to 2147483647), for C or compact data. No hidden conversion: `i32(n)`, `int(x)`; an overflow panics.', 'ref-types'],
+  u32: ['type', 'Unsigned 32-bit integer (0 to 4294967295), for C or compact data. No hidden conversion: `u32(n)`, `int(x)`; an overflow panics.', 'ref-types'],
+  f32: ['type', '32-bit floating-point number, for C or compact data. No hidden conversion: `f32(x)`, `float(y)`.', 'ref-types'],
   str: ['type', 'Immutable UTF-8 string.', 'strings'],
   Null: ['type', 'Type whose only value is `null`.', 'null'],
   Error: ['class', 'Base class of errors.\n\n```mfox\nmessage: str\n```', 'errors'],
@@ -73,7 +76,7 @@ const SIGNATURES = {   // signature shown instead of the bare name
   Error: 'class Error',
   panic: 'def panic(message: str)',
 };
-for (const t of ['i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64', 'usize', 'f32', 'f64'])
+for (const t of ['i8', 'i16', 'i64', 'u8', 'u16', 'u64', 'usize', 'f64'])
   WORDS[t] = ['type', 'C type, for `extern` only.', 'ref-ffi'];
 
 const SPECIALS = {
@@ -213,7 +216,7 @@ function typeOf(expr, all, maskedLines) {
     const k = typeOf(m[1], all, maskedLines), v = typeOf(m[2], all, maskedLines);
     return k && v ? `{${k}: ${v}}` : null;
   }
-  if ((m = /^(int|float|str|bool|char|byte)\s*\(/.exec(e))) return m[1];
+  if ((m = /^(int|float|str|bool|char|byte|i32|u32|f32)\s*\(/.exec(e))) return m[1];
   if (/^StrBuilder\s*(\(|\.\s*with_capacity\s*\()/.test(e)) return 'StrBuilder';
   if ((m = /^(\w+)\s*\.\s*(\w+)$/.exec(e))) {
     if (all.some(s => s.kind === 'enum' && s.name === m[1])) return m[1];
