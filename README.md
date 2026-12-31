@@ -7,6 +7,8 @@ Documentation of the language, in English and in French: https://maximegg.github
 ## Features
 
 - **Errors of the real compiler as you type.** The extension runs `mfox check` and underlines its errors and warnings, with their notes. The status bar shows the result; click it to open the log.
+- **Format Document** (`Shift+Alt+F`, or on save with `editor.formatOnSave`): runs `mfox fmt -` (mfox 1.3 or later). Only the spaces, the indentation, the line breaks and the order of the names of a `from … import` change.
+- **Notices** of `mfox check` (naming conventions) appear as discreet hints, never as errors.
 - **Hovers**, in the style of Pylance: the signature and kind of a name (`(method) def take_hit(self: Player, damage: int) -> bool`, `(variable) r: Player?!`, `(member) TokenKind.Plus = 2`), then the `//` comments just above its declaration. Keywords, types and operators get one line and a link to their page of the documentation.
 - **Possible errors of a function**: hover over a call to see what it can fail with (`⚠️ Can fail: io.FileError, ParseError`), or `✅ Cannot fail`.
 - **Outline** (`Ctrl+Shift+O`): classes, methods, fields, functions, enumerations, type aliases.

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0] — 2026-12-29
+
+For mfox 1.3.
+
+- The mfox documentation for Copilot covers mfox 1.3: `mfox fmt`, the notices of `mfox check`, `mfox test --only` and `--jobs`, `E.values()`, `math.clamp`, `d.clear()` and the Performance page.
+- **Format Document** (`Shift+Alt+F`) lays out the file with `mfox fmt -` (mfox 1.3 or later). Turn on `editor.formatOnSave` to format on each save. A file with a syntax error is left as it is, and the status bar says why.
+- The **notices** of `mfox check` (naming conventions: `PascalCase`, `snake_case`, `UPPER_CASE`) are shown as hints, a discreet dotted underline. They are not counted in the status bar.
+
 ## [1.2.0] — 2026-12-27
 
 For mfox 1.2.

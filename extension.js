@@ -104,12 +104,14 @@ function activate(context) {
           const placed = compiler.place(messages, text);
           compilerDiags.set(doc.uri, placed.map(m => {
             const d = new vscode.Diagnostic(new vscode.Range(m.l, m.start, m.lEnd, m.end), m.message,
-              m.severity === 'error' ? vscode.DiagnosticSeverity.Error : vscode.DiagnosticSeverity.Warning);
+              m.severity === 'error' ? vscode.DiagnosticSeverity.Error
+                : m.severity === 'notice' ? vscode.DiagnosticSeverity.Hint : vscode.DiagnosticSeverity.Warning);
             d.source = 'mfox';
             return d;
           }));
+          // A notice (naming convention) is never counted: it is shown as a discreet hint.
           const nErrors = messages.filter(m => m.severity === 'error').length;
-          const nWarnings = messages.length - nErrors;
+          const nWarnings = messages.filter(m => m.severity === 'warning').length;
           showStatus(nErrors ? `$(error) mfox: ${nErrors}` : (nWarnings ? `$(warning) mfox: ${nWarnings}` : '$(check) mfox'),
             `Checked by ${exe} check`);
         }, compiler.supportsJson(exe));
@@ -170,6 +172,30 @@ function activate(context) {
         md.isTrusted = { enabledCommands: ['mfox.openDoc'] };   // the "mfox doc …" links
         return new vscode.Hover(md, r ? new vscode.Range(pos.line, r.start, pos.line, r.end) : wordRange);
       },
+    }),
+    // Format Document (and format on save, if the user turned it on): `mfox fmt -`, from mfox 1.3.
+    vscode.languages.registerDocumentFormattingEditProvider({ language: 'mfox' }, {
+      provideDocumentFormattingEdits: doc => new Promise(resolve => {
+        const exe = compilerPath();
+        if (!compiler.supportsFmt(exe)) {
+          vscode.window.showWarningMessage('mfox: formatting needs mfox 1.3 or later (mfox fmt).');
+          return resolve([]);
+        }
+        const text = doc.getText();
+        compiler.format(exe, text, (err, formatted, error) => {
+          if (err) {
+            vscode.window.showErrorMessage(`mfox fmt: compiler not found (${exe}). Setting: mfox.compiler.path`);
+            return resolve([]);
+          }
+          if (formatted === null) {                    // a syntax error: the text is left as it is
+            vscode.window.setStatusBarMessage(`mfox fmt: not formatted, ${error.split('\n')[0] || 'no answer'}`, 5000);
+            return resolve([]);
+          }
+          if (formatted === text) return resolve([]);
+          const all = new vscode.Range(doc.positionAt(0), doc.positionAt(text.length));
+          resolve([vscode.TextEdit.replace(all, formatted)]);
+        });
+      }),
     }),
     vscode.languages.registerDocumentSymbolProvider({ language: 'mfox' }, {
       provideDocumentSymbols: doc => analyze(doc.getText()).symbols.map(s => toSymbol(doc, s)),

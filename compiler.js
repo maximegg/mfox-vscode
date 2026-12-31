@@ -36,6 +36,7 @@ function parseText(output) {
 
 // Output of `mfox check --json`: one JSON object per line.
 //   {"kind":"diagnostic", file, line, column, end_line, end_column (excluded), severity, message, notes, doc}
+//   {"kind":"notice", the same keys, "severity":"notice"}   (mfox 1.3: naming conventions, never blocking)
 //   {"kind":"errors", file, line, column, function, signature, errors, any, any_reason}
 // Unknown keys and kinds are ignored. A diagnostic of another file (an imported module) is put at
 // the top of the document, with its position.
@@ -46,10 +47,11 @@ function parseJson(output, checkedFile) {
     if (!line.startsWith('{')) continue;
     let o;
     try { o = JSON.parse(line); } catch { continue; }
-    if (o.kind === 'diagnostic') {
+    if (o.kind === 'diagnostic' || o.kind === 'notice') {
       let message = String(o.message || '');
       for (const n of o.notes || []) message += `\nnote: ${n}`;
-      const m = { severity: o.severity === 'error' ? 'error' : 'warning', message,
+      const severity = o.kind === 'notice' ? 'notice' : (o.severity === 'error' ? 'error' : 'warning');
+      const m = { severity, message,
         line: o.line || null, col: o.column || 1, length: 1, endLine: o.end_line || null, endCol: o.end_column || null,
         doc: typeof o.doc === 'string' ? o.doc : null };
       if (!same(o.file)) {
@@ -161,7 +163,22 @@ function help(compiler) {
 }
 const supportsRoot = c => /--root\b/.test(help(c));
 const supportsJson = c => /--json\b/.test(help(c));
+const supportsFmt = c => /^\s*mfox fmt\b/m.test(help(c));
 const forgetHelps = () => helps.clear();
+
+// Lays out a text with `mfox fmt -` (mfox 1.3). callback(launchError, formatted text or null).
+// null: a syntax error (exit code 2, nothing on the standard output), or no answer: the text is kept.
+function format(compiler, text, callback) {
+  const p = execFile(compiler, ['fmt', '-'],
+    { timeout: 10000, maxBuffer: 16 * 1024 * 1024, env: { ...process.env, LC_ALL: process.env.LC_ALL || 'C.UTF-8' } },
+    (err, stdout, stderr) => {
+      if (err && (err.code === 'ENOENT' || err.code === 'EACCES')) return callback(err, null, '');
+      if (err) return callback(null, null, String(stderr).trim());
+      callback(null, String(stdout), '');
+    });
+  p.stdin.end(text);
+  return p;
+}
 
 // Root of the project for imports: the first folder, starting from the file's and going up to the
 // limit (the workspace folder), from which every import of the file exists (or is in the standard
@@ -193,4 +210,4 @@ function cleanUp() {
 }
 
 module.exports = { parseText, parseJson, errorsText, place, toUtf16, findCompiler, check, cleanUp,
-  supportsRoot, supportsJson, forgetHelps, chooseRoot };
+  supportsRoot, supportsJson, supportsFmt, format, forgetHelps, chooseRoot };
